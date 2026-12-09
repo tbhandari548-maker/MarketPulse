@@ -1,0 +1,8 @@
+2026-12-09 19:34:53,515 | INFO     | __main__ | INFY.NS 1563.99
+2026-12-09 19:34:53,550 | WARNING  | alerts | ALERT: TCS.NS is down 0.19% today (limit 0.01%)
+2026-12-09 19:34:53,555 | INFO     | __main__ | TCS.NS 966.31
+2026-12-09 19:37:48,097 | INFO     | monitor | INFY.NS 1187.20
+2026-12-09 19:37:48,262 | WARNING  | alerts | ALERT: TCS.NS is down 0.38% today (limit 0.01%)
+2026-12-09 19:37:48,269 | INFO     | monitor | TCS.NS 2795.04
+2026-12-09 19:38:25,488 | INFO     | monitor | INFY.NS 1252.80
+2026-12-09 19:38:25,626 | INFO     | monitor | TCS.NS 2693.00
