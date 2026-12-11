@@ -14,11 +14,16 @@ st.set_page_config(page_title="MarketPulse", page_icon="📈", layout="wide")
 
 
 @st.cache_resource
-def get_db() -> Database:
+def get_db(provider: str) -> Database:
+    if provider == "demo":
+        return Database("marketpulse_demo.db")
     return Database()
 
 
-db = get_db()
+provider_name = st.sidebar.selectbox(
+    "Data source", ["yahoo", "demo"], index=0 if settings.provider == "yahoo" else 1
+)
+db = get_db(provider_name)
 
 st.title("📈 MarketPulse")
 st.caption("Stock market monitoring & alert system")
@@ -40,7 +45,6 @@ with st.sidebar:
             st.rerun()
 
     st.divider()
-    provider_name = st.selectbox("Data source", ["yahoo", "demo"], index=0 if settings.provider == "yahoo" else 1)
     if st.button("🔄 Fetch prices now", width="stretch", type="primary"):
         if not watch:
             st.warning("Add at least one symbol first.")

@@ -86,7 +86,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    db = Database()
+    provider = (getattr(args, "provider", None) or settings.provider).lower()
+    db = Database("marketpulse_demo.db") if provider == "demo" else Database()
 
     if args.cmd == "add":
         for s in args.symbols:
